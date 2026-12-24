@@ -1,55 +1,320 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noble House Studios</title>
-<meta name="description" content="Come in, the fire's going. Games from Noble House Studios: Tame the Skies and Deep Well.">
-<meta name="theme-color" content="#01030e">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ha-what-happened-card - Home Assistant Timeline Card That Explains What Happened</title>
+<meta name="description" content="ha-what-happened-card is a Home Assistant timeline card that explains what happened, when it happened, and why. Download the timeline card for your smart home dashboard and see every event in a simple visual timeline.">
+<meta name="keywords" content="ha-what-happened-card, home assistant timeline card, hacs, hacs dashboard, hacs integration, home automation timeline, timeline component, smart home history card, home assistant dashboard card">
+<meta name="author" content="ha-what-happened-card">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1f2937">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Noble House Studios">
-<meta property="og:description" content="Come in, the fire's going. Pick a game and stay a while.">
-<meta property="og:url" content="https://noblehousestudios.github.io/">
-<meta property="og:image" content="https://noblehousestudios.github.io/img/banner.png">
+<meta property="og:title" content="ha-what-happened-card - Home Assistant Timeline Card That Explains What Happened">
+<meta property="og:description" content="A Home Assistant timeline card that explains what happened, when, and why. Simple visual timeline for your smart home dashboard.">
+<meta property="og:url" content="https://github.com/carotteramene-droid/ha-what-happened-card">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
+<meta name="twitter:title" content="ha-what-happened-card - Home Assistant Timeline Card">
+<meta name="twitter:description" content="See what happened, when it happened, and why, right inside your Home Assistant dashboard.">
+<link rel="canonical" href="https://github.com/carotteramene-droid/ha-what-happened-card">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f6f9;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1f2937;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px 72px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    padding: 36px 32px;
+    margin-bottom: 24px;
+    border: 1px solid #e8ecf2;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 1.3;
+    margin: 0 0 16px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: #111827;
+  }
+  h2 {
+    font-size: 22px;
+    margin: 0 0 14px;
+    font-weight: 700;
+    color: #111827;
+  }
+  h3 {
+    font-size: 17px;
+    margin: 22px 0 8px;
+    font-weight: 700;
+    color: #1f2937;
+  }
+  p {
+    font-size: 16px;
+    margin: 0 0 14px;
+    color: #374151;
+  }
+  ul, ol {
+    font-size: 16px;
+    margin: 0 0 14px;
+    padding-left: 22px;
+    color: #374151;
+  }
+  li { margin-bottom: 8px; }
+  .lead {
+    font-size: 18px;
+    color: #4b5563;
+    margin-bottom: 24px;
+  }
+  a { color: #2563eb; }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 16px 32px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.35);
+  }
+  .btn-big {
+    font-size: 19px;
+    padding: 18px 40px;
+  }
+  .btn-wrap { text-align: center; margin: 28px 0 8px; }
+  .note {
+    font-size: 14px;
+    color: #6b7280;
+    text-align: center;
+    margin-top: 14px;
+  }
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .tile {
+    flex: 1 1 250px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .tile h3 { margin-top: 0; }
+  .tile p { margin-bottom: 0; font-size: 15px; }
+  .step {
+    background: #f9fafb;
+    border-left: 4px solid #7c3aed;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .step strong { color: #111827; }
+  .divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 26px 0;
+    border: 0;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .tag {
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  code {
+    background: #f3f4f6;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #111827;
+  }
+  footer {
+    text-align: center;
+    font-size: 14px;
+    color: #6b7280;
+    padding: 8px 0 0;
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 18px 12px 48px; }
+    .card { padding: 24px 18px; border-radius: 14px; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 19px; }
+    .btn { display: block; width: 100%; text-align: center; padding: 16px 18px; }
+    .btn-big { font-size: 17px; }
+  }
+</style>
 </head>
 <body>
-<header>
-  <h1><img src="img/logo.png" width="460" height="460" alt="Noble House Studios"></h1>
-</header>
+<div class="wrap">
 
-<main>
-  <div class="room">
-    <div class="hello">
-      <h2>Come in, the fire's going.</h2>
-      <p>Pick a game and stay a while.</p>
+  <div class="card">
+    <h1>&#128197; ha-what-happened-card - Know What Happened And Why</h1>
+    <p class="lead">A Home Assistant timeline card that explains what happened, when it happened, and why it happened, all in one clear, visual timeline on your dashboard.</p>
+
+    <div class="btn-wrap">
+      <a class="btn btn-big" href="https://github.com/carotteramene-droid/ha-what-happened-card" target="_blank" rel="noopener">Visit this link to download the application</a>
+    </div>
+    <p class="note">Free to download. Opens the official project page in your browser.</p>
+  </div>
+
+  <div class="card">
+    <h2>&#128161; What Is ha-what-happened-card?</h2>
+    <p>If you use Home Assistant to run your home, you already know that a lot happens behind the scenes. Lights turn on and off, doors open, thermostats change, automations trigger, and sensors report new values. The problem is that most dashboards only show you the current state. They tell you that the living room light is off right now, but they do not tell you who turned it off, when it happened, or which automation was responsible.</p>
+    <p>ha-what-happened-card fixes that. It is a timeline card for your Home Assistant dashboard that lays out recent events in a simple, readable timeline. Each entry explains the <strong>what</strong>, the <strong>when</strong>, and the <strong>why</strong>, so you can look at your dashboard and instantly understand the story of your home.</p>
+    <p>The card is designed for everyday people, not programmers. You add it to your dashboard, choose what you want to watch, and the timeline fills itself in. No scripting, no complicated setup screens, and no need to read raw log files to figure out why the hallway light came on at 2 AM.</p>
+  </div>
+
+  <div class="card">
+    <h2>&#10024; Features</h2>
+    <div class="grid">
+      <div class="tile">
+        <h3>&#128337; Clear Timeline View</h3>
+        <p>Events appear in order, newest or oldest first, so the flow of your day is easy to follow at a glance.</p>
+      </div>
+      <div class="tile">
+        <h3>&#129504; Explains the Why</h3>
+        <p>Each entry shows the reason behind the change, including the automation, schedule, or person that caused it.</p>
+      </div>
+      <div class="tile">
+        <h3>&#127968; Built for Home Assistant</h3>
+        <p>Works directly inside your existing Home Assistant dashboard, next to the cards you already use.</p>
+      </div>
+      <div class="tile">
+        <h3>&#128241; Looks Good Everywhere</h3>
+        <p>The layout adjusts to desktop, tablet, and phone screens, so the timeline stays readable anywhere.</p>
+      </div>
+      <div class="tile">
+        <h3>&#9889; Light and Fast</h3>
+        <p>Loads quickly and stays out of the way. Your dashboard remains responsive while the timeline updates.</p>
+      </div>
+      <div class="tile">
+        <h3>&#128269; Easy to Scan</h3>
+        <p>Icons, timestamps, and short descriptions are organized so you can spot the important moments fast.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>&#128229; Download and Setup</h2>
+    <p>Getting the card is simple. You do not need to be a developer and you do not need any special tools on your Windows computer. Everything starts from the official project page.</p>
+
+    <div class="btn-wrap">
+      <a class="btn btn-big" href="https://github.com/carotteramene-droid/ha-what-happened-card" target="_blank" rel="noopener">Visit this link to download the application</a>
+    </div>
+    <p class="note">Use the Download or Releases area on the project page to get the files.</p>
+
+    <hr class="divider">
+
+    <h3>&#128421; Step by Step on Windows</h3>
+    <div class="step">
+      <strong>Step 1:</strong> Click the blue download button above. Your web browser opens the official ha-what-happened-card page.
+    </div>
+    <div class="step">
+      <strong>Step 2:</strong> On that page, look for the download section or the Releases area. This is where the ready-to-use files are kept.
+    </div>
+    <div class="step">
+      <strong>Step 3:</strong> Save the downloaded files to a folder you can find again, such as your Downloads folder or the Desktop.
+    </div>
+    <div class="step">
+      <strong>Step 4:</strong> If the download arrives as a compressed folder, right-click it in Windows File Explorer and choose Extract All. This unpacks the files into a normal folder.
+    </div>
+    <div class="step">
+      <strong>Step 5:</strong> Open the unpacked folder and read the included instructions. They explain exactly where to place the card files for your Home Assistant setup.
+    </div>
+    <div class="step">
+      <strong>Step 6:</strong> Restart Home Assistant, refresh your browser, and add the timeline card to your dashboard.
     </div>
 
-    <article class="game">
-      <a class="frame" href="https://tame-the-skies.onrender.com" tabindex="-1" aria-hidden="true"><img src="img/tame-the-skies.png" width="176" height="132" alt=""></a>
-      <h3>Tame the Skies</h3>
-      <p>Start with one mine and a solar array. Build up to a launch pad, then keep going until you're rewriting the laws of physics. Play alone or share a world with friends.</p>
-      <a class="play" href="https://tame-the-skies.onrender.com">Play Tame the Skies</a>
-      <small>Free, in your browser. The first visit can take a minute to wake up.</small>
-    </article>
-
-    <div class="hearth" role="img" aria-label="A stone fireplace with a cat asleep beside it"></div>
-
-    <article class="game">
-      <a class="frame" href="https://noblehousestudios.itch.io/deep-well" tabindex="-1" aria-hidden="true"><img src="img/deep-well.png" width="176" height="132" alt=""></a>
-      <h3>Deep Well</h3>
-      <p>One miner, one shaft, a long way down. Shore up the roof, keep the lamps lit, and find out what the rock is holding back before you dig any deeper.</p>
-      <a class="play" href="https://noblehousestudios.itch.io/deep-well">Play Deep Well</a>
-      <small>Free, in your browser. An early prototype.</small>
-    </article>
+    <p>That is the whole process. You download, you unpack if needed, you follow the short instructions, and you refresh your dashboard. The card will then be available to add like any other card in your Home Assistant interface.</p>
   </div>
-</main>
 
-<footer>
-  <p>Noble House Studios</p>
-  <a href="https://github.com/noblehousestudios">Find us on GitHub</a>
-</footer>
+  <div class="card">
+    <h2>&#128296; Adding the Card to Your Dashboard</h2>
+    <p>Once the files are in place, adding the timeline card takes only a minute. Open Home Assistant in your browser, go to your dashboard, and choose the option to edit the dashboard.</p>
+    <ol>
+      <li>Click the edit button on the dashboard you want to change.</li>
+      <li>Choose to add a new card.</li>
+      <li>Select the ha-what-happened-card timeline card from the list of available cards.</li>
+      <li>Pick the lights, doors, sensors, or automations you want the timeline to watch.</li>
+      <li>Save your changes and exit edit mode.</li>
+    </ol>
+    <p>The timeline appears immediately and begins filling with events. You can resize the card, move it anywhere on the dashboard, and create more than one timeline if you want to track different rooms or different kinds of events separately.</p>
+
+    <h3>&#127912; Making It Fit Your Home</h3>
+    <p>Every home is different, so the card lets you decide what matters. You can keep the timeline focused on a single room, or let it show a wider view of the whole house. You can shorten the list so only the most recent moments appear, or keep a longer history so you can scroll back through the day. Because the card lives inside your own Home Assistant setup, your event data stays with you.</p>
+  </div>
+
+  <div class="card">
+    <h2>&#129513; Who Is This For?</h2>
+    <p>This card is for anyone who runs a smart home with Home Assistant and wants more clarity from their dashboard. That includes people who are new to home automation and feel lost when something changes unexpectedly, and people who have been automating for years and want a quicker way to review what their system did.</p>
+    <p>It is especially useful when you are troubleshooting. Instead of hunting through logs, you glance at the timeline and see the exact moment something changed, along with the reason it changed. That turns a frustrating mystery into a quick answer.</p>
+  </div>
+
+  <div class="card">
+    <h2>&#128295; Troubleshooting Tips</h2>
+    <h3>The card does not appear in the list</h3>
+    <p>This usually means the browser is still holding an older version of the page. Do a full refresh of your browser, and restart Home Assistant once. Then check the card list again.</p>
+
+    <h3>The timeline is empty</h3>
+    <p>An empty timeline simply means no matching events have happened yet. Make sure you have selected at least one light, sensor, door, or automation for the card to watch, then trigger one of them and refresh.</p>
+
+    <h3>The timeline looks crowded</h3>
+    <p>Reduce the number of items you are watching, or shorten the time range shown. A focused timeline with a few important devices is often easier to read than one that tracks everything.</p>
+
+    <h3>The download will not open</h3>
+    <p>Check that the file finished downloading before you open it. If it came as a compressed folder, extract it first, then open the contents from the new folder.</p>
+  </div>
+
+  <div class="card">
+    <h2>&#128279; Project Details</h2>
+    <p>Repository: <a href="https://github.com/carotteramene-droid/ha-what-happened-card" target="_blank" rel="noopener">https://github.com/carotteramene-droid/ha-what-happened-card</a></p>
+    <p>Description: Home Assistant timeline card that explains what when and why happened.</p>
+    <div class="tags">
+      <span class="tag">hacs</span>
+      <span class="tag">hacs-dashboard</span>
+      <span class="tag">hacs-default</span>
+      <span class="tag">hacs-integration</span>
+      <span class="tag">home</span>
+      <span class="tag">home-assistant</span>
+      <span class="tag">home-automation</span>
+      <span class="tag">timeline</span>
+      <span class="tag">timeline-component</span>
+      <span class="tag">timelines</span>
+    </div>
+  </div>
+
+  <footer>
+    ha-what-happened-card &#8212; a Home Assistant timeline card that explains what happened, when, and why.
+  </footer>
+
+</div>
 </body>
 </html>
